@@ -1,0 +1,7 @@
+{
+  // This repo type-checks with Pylance (pyrightconfig.json), which also works on vscode.dev.
+  // If the ty extension is installed, keep it quiet: it doesn't read pyrightconfig.json, so it
+  // can't find stubs/ and would report vex imports as missing.
+  "ty.diagnosticMode": "off",
+  "ty.disableLanguageServices": true
+}

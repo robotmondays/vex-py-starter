@@ -5,20 +5,26 @@
 #   or in VS Code: VEX: Simulate Current File (W/S and I/K are the sticks)
 import time
 
-import vex
+from vex import *
 
-left = [vex.Motor(1), vex.Motor(2)]
-right = [vex.Motor(9, reversed=True), vex.Motor(10, reversed=True)]
-imu = vex.Imu(5)
-controller = vex.Controller()
+left = [Motor(Ports.PORT1), Motor(Ports.PORT2)]
+right = [Motor(Ports.PORT9, True), Motor(Ports.PORT10, True)]
+imu = Inertial(Ports.PORT5)
+controller = Controller()
+brain = Brain()
+screen = brain.screen
 
-vex.screen_clear()
+screen.clear_screen()
 while True:
-    a = controller.axes()
     for m in left:
-        m.velocity(a.left_y * 200 // 127)  # -127..127 -> -200..200 rpm (GEARSET_18)
+        m.spin(FORWARD, controller.axis3.position())
     for m in right:
-        m.velocity(a.right_y * 200 // 127)
-    vex.screen_print(0, "heading %6.1f" % imu.heading())
-    vex.screen_print(1, "left %7.0f deg" % left[0].position())
+        m.spin(FORWARD, controller.axis2.position())
+
+    screen.set_cursor(1, 1)
+    screen.print(f"heading {imu.heading():6.1f}")
+
+    screen.set_cursor(2, 1)
+    screen.print(f"left {left[0].position():7.0f} deg")
+
     time.sleep_ms(20)
